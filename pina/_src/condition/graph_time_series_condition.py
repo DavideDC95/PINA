@@ -246,9 +246,10 @@ class GraphTimeSeriesCondition(GraphCondition, TimeSeriesCondition):
         finally:
             setattr(batch, self.key, original)
 
-        logger.debug("Residulas shape", torch.stack(residuals).shape)
+        residuals = torch.stack(residuals)
+        logger.debug("Residuals shape: %s", tuple(residuals.shape))
 
-        return torch.stack(residuals).as_subclass(torch.Tensor)
+        return residuals.as_subclass(torch.Tensor)
 
     def test(self, solver):
         """
